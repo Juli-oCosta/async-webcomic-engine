@@ -1,0 +1,3 @@
+-r requirements.txt
+# Codificador da massa científica. Preservar a versão e verificar os hashes.
+Pillow==12.0.0

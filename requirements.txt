@@ -1,13 +1,9 @@
-# requirements.txt
-
-# Framework Web e Servidor Assíncrono
-fastapi
-uvicorn[standard]
-
-# Driver Assíncrono do MongoDB
-motor
-
-# Opcional: Para ler variáveis de ambiente futuramente (como credenciais do banco)
-python-dotenv
-# Validação dos schemas (API do Pydantic 2)
-pydantic>=2,<3
+# Versões diretas do ambiente local validado. Python 3.12 recomendado.
+fastapi==0.141.1
+starlette==1.6.0
+uvicorn[standard]==0.52.4
+motor==3.7.1
+# Usado diretamente por modelos, rotas e scripts de preparação.
+pymongo==4.17.0
+python-dotenv==1.2.3
+pydantic==2.13.4

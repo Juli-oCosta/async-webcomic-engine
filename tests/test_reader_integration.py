@@ -44,10 +44,15 @@ class DemoSeedSafetyTests(unittest.TestCase):
         database = MagicMock()
         database.list_collection_names.return_value = ['catalogs']
         database.demo_metadata.find_one.return_value = None
-        with patch('scripts.seed_database.MongoClient') as factory, patch('scripts.seed_database.generate_assets') as generate:
+        with patch('scripts.seed_database.MongoClient') as factory, \
+                patch('scripts.seed_database.load_dotenv') as load_env, \
+                patch.dict(os.environ, {'MONGO_URL': 'mongodb://mongo.invalid:27018'}), \
+                patch('scripts.seed_database.generate_assets') as generate:
             factory.return_value.__enter__.return_value.__getitem__.return_value = database
             with self.assertRaises(ValueError):
                 seed_demo('tgi_demo_existing')
+            self.assertEqual(load_env.call_args.kwargs, {'override': False})
+            factory.assert_called_once_with('mongodb://mongo.invalid:27018', serverSelectionTimeoutMS=3000)
             database.demo_metadata.update_one.assert_not_called()
             database.catalogs.replace_one.assert_not_called()
             generate.assert_not_called()

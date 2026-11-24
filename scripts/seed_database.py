@@ -4,11 +4,13 @@ from datetime import datetime, timezone
 import hashlib
 from html import escape
 import json
+import os
 from pathlib import Path
 import re
 
 from bson import ObjectId
 from pymongo import MongoClient
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED_KEY = "entre-quadros-demo-v1"
@@ -82,7 +84,8 @@ def generate_assets():
 def seed_demo(database_name):
     if not re.fullmatch(r"tgi_demo_[a-z0-9_]{1,48}", database_name):
         raise ValueError("Escolha um banco de demonstração com prefixo tgi_demo_; bancos permanentes são recusados.")
-    with MongoClient("mongodb://localhost:27017", serverSelectionTimeoutMS=3000) as client:
+    load_dotenv(ROOT / ".env", override=False)
+    with MongoClient(os.getenv("MONGO_URL", "mongodb://localhost:27017"), serverSelectionTimeoutMS=3000) as client:
         client.admin.command("ping")
         database = client[database_name]
         marker = database.demo_metadata.find_one({"_id": SEED_KEY})
