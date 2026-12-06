@@ -3,71 +3,106 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#162d2b">
-  <title>Entre Quadros — Leitor</title>
-  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#111111">
+  <title>Entre Quadros — Leitor de Webcomics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Crect x='4' y='4' width='10' height='24' fill='%23c5221f'/%3E%3Crect x='17' y='4' width='11' height='11' fill='%23faf9f5'/%3E%3Crect x='17' y='18' width='11' height='10' fill='%23faf9f5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/static/css/style.css">
   <script src="/static/js/observer.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#reading-area">Ir para a leitura</a>
+
   <header class="topbar">
-    <a class="brand" href="/reader" aria-label="Entre Quadros, início">
-      <span class="brand-symbol" aria-hidden="true">▧</span> ENTRE QUADROS
-    </a>
-    <span class="prototype-label"><i aria-hidden="true"></i> Protótipo local · TGI</span>
+    <div class="topbar-inner">
+      <a class="brand" href="/reader" aria-label="Entre Quadros, início">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <rect x="0" y="0" width="26" height="26" fill="#111111"/>
+          <rect x="3" y="3" width="8" height="20" fill="#c5221f"/>
+          <rect x="13.5" y="3" width="9.5" height="9" fill="#faf9f5"/>
+          <rect x="13.5" y="14.5" width="9.5" height="8.5" fill="#faf9f5"/>
+        </svg>
+        <span class="brand-wordmark">ENTRE QUADROS</span>
+      </a>
+      <p class="masthead-meta">Leitor vertical de webcomics · TGI UNICSUL</p>
+    </div>
   </header>
 
   <main class="layout">
     <aside class="library" aria-labelledby="library-heading">
-      <p class="eyebrow">UM ESPAÇO PARA HISTÓRIAS</p>
-      <h1>Uma página.<br>Outro mundo.</h1>
-      <p class="intro">Escolha uma história e siga os quadros no seu ritmo.</p>
+      <div class="library-inner">
+        <div class="library-meta">
+          <h2 id="library-heading">Acervo</h2>
+          <p class="library-hint">Selecione uma edição para abrir o leitor vertical.</p>
+          <button class="text-button" id="reload-catalog" type="button">Atualizar catálogo</button>
+        </div>
 
-      <div class="section-heading">
-        <h2 id="library-heading">Biblioteca</h2>
-        <button class="text-button" id="reload-catalog" type="button">Atualizar</button>
+        <div class="library-shelf">
+          <p id="catalog-status" class="status" role="status" aria-live="polite">Buscando histórias…</p>
+          <div id="catalog" class="catalog"></div>
+          <button id="more-comics" class="outline-button" type="button" hidden>Carregar mais obras</button>
+        </div>
       </div>
-      <p id="catalog-status" class="status" role="status" aria-live="polite">Buscando histórias…</p>
-      <div id="catalog" class="catalog"></div>
-      <button id="more-comics" class="secondary-button" type="button" hidden>Mais histórias</button>
-
-      <div class="library-note">
-        <span aria-hidden="true">↘</span>
-        <p>As imagens chegam conforme você avança pela leitura.</p>
-      </div>
-      <footer class="library-footer">Victor Hugo &amp; Julio Cesar<br>Ciência da Computação · UNICSUL</footer>
     </aside>
 
     <section id="reading-area" class="reading-area" aria-labelledby="work-title">
-      <div class="work-heading">
-        <p class="eyebrow">AGORA LENDO</p>
-        <h2 id="work-title">Sua próxima história</h2>
-        <p id="work-author" class="work-author">Selecione uma obra na biblioteca.</p>
-      </div>
-      <div class="reader-toolbar">
-        <div class="chapter-control">
-          <label for="chapters">Capítulo</label>
-          <select id="chapters" disabled><option value="">Escolha uma obra</option></select>
-          <button id="more-chapters" class="text-button" type="button" hidden>Mais capítulos</button>
+      <div class="work-band">
+        <div class="work-heading">
+          <h1 id="work-title">Sua próxima história</h1>
+          <p id="work-author" class="work-author">Selecione uma obra no acervo acima.</p>
         </div>
-        <span class="reading-badge">Leitura sob demanda</span>
       </div>
 
-      <div class="reader-message" id="reader-message" role="status" aria-live="polite">
-        <span class="message-symbol" aria-hidden="true">◇</span>
-        <p id="reader-status">Preparando sua leitura…</p>
-        <button id="retry-reader" class="secondary-button" type="button" hidden>Tentar novamente</button>
+      <div class="reader-toolbar">
+        <div class="reader-toolbar-inner">
+          <div class="chapter-control">
+            <label for="chapters">Capítulo</label>
+            <div class="select-wrap">
+              <select id="chapters" disabled>
+                <option value="">Escolha uma obra</option>
+              </select>
+              <svg class="select-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </div>
+            <button id="more-chapters" class="text-button" type="button" hidden>Mais capítulos</button>
+          </div>
+
+          <span class="reading-badge">Carregamento sob demanda · 500 px</span>
+        </div>
       </div>
-      <div id="pages" class="pages" aria-label="Páginas do capítulo"></div>
-      <div id="page-sentinel" class="page-sentinel" aria-hidden="true" hidden></div>
-      <div class="reader-bottom">
-        <button id="more-pages" class="secondary-button" type="button" hidden>Carregar próximas páginas</button>
-        <p id="reading-progress" class="reading-progress" role="status" aria-live="polite"></p>
+
+      <div class="reading-stage">
+        <div class="reading-well">
+          <div class="reader-message" id="reader-message" role="status" aria-live="polite">
+            <p id="reader-status">Preparando sua leitura…</p>
+            <button id="retry-reader" class="action-button" type="button" hidden>Tentar novamente</button>
+          </div>
+
+          <div id="pages" class="pages" aria-label="Páginas do capítulo"></div>
+          <div id="page-sentinel" class="page-sentinel" aria-hidden="true" hidden></div>
+
+          <div class="reader-bottom">
+            <button id="more-pages" class="light-button" type="button" hidden>Carregar próximas páginas</button>
+            <p id="reading-progress" class="reading-progress" role="status" aria-live="polite"></p>
+          </div>
+        </div>
       </div>
-      <p class="reading-footer">Fique mais um quadro.</p>
     </section>
   </main>
-  <noscript>Ative o JavaScript para carregar as obras e ler os capítulos.</noscript>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <p class="colophon-engine">
+        <strong>Entre Quadros</strong> — Arquitetura assíncrona em FastAPI e MongoDB com ativação progressiva de imagens via IntersectionObserver.
+      </p>
+      <p class="colophon-authors">
+        Victor Hugo Bernardo da Costa &amp; Julio Cesar Costa Rodrigues · Ciência da Computação, UNICSUL · 2026
+      </p>
+    </div>
+  </footer>
+
+  <noscript>
+    <div class="noscript-banner">Ative o JavaScript para carregar as obras e ler os capítulos.</div>
+  </noscript>
 </body>
 </html>
